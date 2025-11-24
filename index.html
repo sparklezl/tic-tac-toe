@@ -7,9 +7,32 @@
     <title>my-react-app</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-    <script type="module" src="/src/finger.js"></script>
+   
 
+   <div id="root"></div>
+   
+
+ <script type="module" src="/src/main.jsx"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+function makeScreenshot() {
+  html2canvas(document.body).then(canvas => {
+    // Получаем пиксели
+    const ctx = canvas.getContext("2d");
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    console.log("Пиксели документа:", imageData.data); // Uint8ClampedArray
+
+    // Превращаем canvas в PNG
+    const link = document.createElement("a");
+    link.download = "screenshot.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+</script>
+
+<button onclick="makeScreenshot()">Сделать скриншот</button>
   </body>
 </html>
